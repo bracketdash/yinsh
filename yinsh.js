@@ -215,6 +215,12 @@
     return markers >= MARKERS ? "full" : "";
   }
 
+  /** Who goes next on a board set up by hand: `player`, unless rings are still going down and the other side has fewer. */
+  function turnFor(b, player) {
+    const w = count(b, "W"), x = count(b, "B");
+    return markersOn(b) || w === x ? player : w < x ? 1 : 2;
+  }
+
   /** A board set up by hand, with `player` to go. With markers down, missing rings are the ones taken off for rows. */
   function stateFor(b, player = 1) {
     const w = count(b, "W"), x = count(b, "B"), putting = !markersOn(b) && w + x < RINGS * 2;
@@ -231,7 +237,7 @@
 
   const api = {
     WIN, RINGS, MARKERS, GOAL, WEIGHTS, NAMES, POINTS, SIZE, RAYS, LINES, ROWS, other, symbolOf, ringOf, indexOf, count, markersOn, initialState, isOver, goesTo, between, rowsOf, placesOf, allMoves,
-    sameMove, isLegal, after, getNextState, worthOf, getStateScore, getMoves, outcome, keyOf, lastMove, problemWith, stateFor, isValid,
+    sameMove, isLegal, after, getNextState, worthOf, getStateScore, getMoves, outcome, keyOf, lastMove, problemWith, turnFor, stateFor, isValid,
   };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.Yinsh = api;

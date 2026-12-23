@@ -121,6 +121,13 @@ section("Boards set by hand, and saves", () => {
   eq("what's wrong", [board({ ...rings, W: [], w: [[0, 0]] }), board({ ...rings, W: along(4, -4, 5).concat([[0, 0]]) }), board({ ...rings, w: along(0, -3, 5) })].map(G.problemWith), ["rings", "many", "row"]);
 });
 
+section("Whose turn, with rings still going down", () => {
+  const board = (w, b) => "W".repeat(w) + "B".repeat(b) + ".".repeat(G.SIZE - w - b);
+  eq("the side with fewer", [[1, 0], [4, 5], [5, 4], [0, 1]].map(([w, b]) => [1, 2].map((p) => G.turnFor(board(w, b), p))), [[2, 2], [1, 1], [2, 2], [1, 1]]);
+  eq("either, when they have the same", [1, 2].map((p) => G.turnFor(board(3, 3), p)), [1, 2]);
+  eq("either, once there are markers", [1, 2].map((p) => G.turnFor(board(5, 4).slice(0, -1) + "w", p)), [1, 2]);
+});
+
 /* ---------- MinnieMax on its own: the app's search, with no page ---------- */
 const MinnieMax = require("minnie-max");
 const timer = global.setTimeout;

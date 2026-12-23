@@ -18,7 +18,15 @@ const current = (minnie) => {
   return { state, player: player === 2 ? 2 : 1 };
 };
 /** What the board shows: the game, or the board being edited. */
-const shown = (minnie) => (minnie.editing ? { state: Y.stateFor(minnie.editing.state.b, minnie.editing.player), player: minnie.editing.player } : current(minnie));
+/** The board to draw: the one being edited, or the game's. */
+function shown(minnie) {
+  if (!minnie.editing) return current(minnie);
+  const { b } = minnie.editing.state, player = Y.turnFor(b, minnie.editing.player);
+  return { state: Y.stateFor(b, player), player };
+}
+
+/** Is the board being edited still the way it was? Then Done just goes back to the game, even one that's over. */
+const asItWas = (minnie) => JSON.stringify(minnie.editing.state) === JSON.stringify(current(minnie).state);
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const isRing = (c) => c === "W" || c === "B";
@@ -120,9 +128,9 @@ function render(minnie) {
   undoEl.disabled = !minnie.canUndo();
   passEl.hidden = !stuck;
   turnEl.textContent = `${Y.NAMES[Y.symbolOf(Y.other(player))]}'s turn instead`;
-  turnEl.disabled = aiTurn || over || state.ph === "row" || state.ph === "put" && !editing;
+  turnEl.disabled = aiTurn || over || state.ph === "row" || state.ph === "put" && (!editing || Y.turnFor(b, 1) === Y.turnFor(b, 2));
   editEl.textContent = editing ? "Done" : "Edit board";
-  editEl.disabled = editing ? !!Y.problemWith(b) : aiTurn;
+  editEl.disabled = editing ? !asItWas(minnie) && !!Y.problemWith(b) : aiTurn;
   editEl.classList.toggle("ps-btn--primary", editing);
   clearEl.hidden = !editing;
   paletteEl.hidden = !editing;
@@ -133,7 +141,7 @@ function render(minnie) {
 function hintText(minnie, state, player, { over, drawn, aiTurn, stuck }) {
   const me = Y.NAMES[Y.symbolOf(player)], them = Y.NAMES[Y.symbolOf(Y.other(player))];
   if (minnie.editing) {
-    const wrong = Y.problemWith(state.b);
+    const wrong = !asItWas(minnie) && Y.problemWith(state.b);
     if (wrong === "many") return "Each side has at most 5 rings.";
     if (wrong === "rings") return Y.markersOn(state.b) ? "Put down each side's rings: 3 to 5 each. Any that are missing count as taken off." : "Rings go down in turn, so one side can't be more than one ahead.";
     if (wrong === "row") return "Five in a row come off, so take those markers and a ring away first.";
@@ -290,8 +298,9 @@ function tap(minnie, i) {
 
 /** Keep the edited board as a new step, so Undo brings back the old one. */
 function stopEditing(minnie) {
-  const { state, player } = minnie.editing;
-  if (!Y.problemWith(state.b)) minnie.stopEditing(Y.stateFor(state.b, player));
+  const { state, player } = shown(minnie);
+  if (!Y.problemWith(state.b)) minnie.stopEditing(state, player);
+  else if (asItWas(minnie)) minnie.cancelEditing();
 }
 
 build();

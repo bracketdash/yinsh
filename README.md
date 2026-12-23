@@ -5,7 +5,7 @@
 3. To put a ring down, tap a point. To move one, tap the ring, then one of the dots. The marker it leaves behind and the ones it flips are done for you.
 4. When a side has a row of five, tap the row (tap again to pick a different five, when there's a choice), then the ring to take off. The circles above the board count the rings each side has taken off.
 5. The last move is in yellow. Rings slide, and markers turn over as a ring goes by; the arrow at the top right switches between normal and fast. (If your device is set to reduce motion, they just change.)
-6. To match a game already in progress, tap Edit board, pick a piece and tap the points it's on, then Done. Rings missing from the board count as taken off. Switch whose turn it is and undo moves at any time (on a phone, with the arrow beside whose turn it is).
+6. To match a game already in progress, tap Edit board, pick a piece and tap the points it's on, then Done. Rings missing from the board count as taken off. Undo moves at any time, and switch whose turn it is once the rings are down (on a phone, with the arrow beside whose turn it is).
 7. Or play against MinnieMax: the control bar has a row for each player, P1 (white) and P2 (black). Choose Low, Mid or High in one row and MinnieMax plays that side by itself, thinking that hard; Manual, the default, is you. The best move always shows on your turns (*Highlight best move*, under the rows, stays on): this is for finding good moves, not a replacement for the real game. Choose an effort in both rows to watch MinnieMax play itself.
 
 ## How it works
