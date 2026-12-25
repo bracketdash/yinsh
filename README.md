@@ -1,4 +1,4 @@
-# YINSH Helper
+# YINSH Trainer
 
 1. Go here: https://bracketdash.github.io/yinsh/
 2. See the best move: an outlined ring to move, and a faint one where it should go. At the start, it's a faint ring where the next one should go down.

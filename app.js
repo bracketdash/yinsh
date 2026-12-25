@@ -308,7 +308,7 @@ build();
 new MinnieMax({
   el: document.querySelector(".minniemax"),
   localStorageKey: STORAGE_KEY,
-  forceHighlight: "This helper is for finding good moves. It isn't a replacement for YINSH, so the best move always shows. To play without it, get the real game.",
+  forceHighlight: "This trainer is for finding good moves. It isn't a replacement for YINSH, so the best move always shows. To play without it, get the real game.",
   initialState: Y.initialState(),
   getMoves: ({ state, player }) => Y.getMoves(state, player),
   getNextState: ({ state, player, move }) => Y.getNextState(state, player, move),
