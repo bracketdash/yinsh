@@ -129,3 +129,6 @@
     display: none;
   }
 }
+
+/* As wide for one side's name as the other's, so the buttons beside it stay put. */
+#switch-turn { min-width: 156px; }
